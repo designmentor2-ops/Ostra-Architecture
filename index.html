@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interior Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0d0e10;--line:rgba(0,0,0,.2);--card:#fff;--card-fg:#000;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e10;--fg:#f3f3f1;--line:rgba(255,255,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0e10;--fg:#f3f3f1;--line:rgba(255,255,255,.2);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Geist","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto}
+/* Hero */
+.hero{position:relative;height:900px;max-height:100svh;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+background:linear-gradient(180deg,#5f5e66 0%,#a9a7a4 28%,#dedad3 52%,#e8e4dd 66%,#3a4529 84%,#232c19 100%)}
+.hero-bar{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px;border-top:1px solid rgba(255,255,255,.2);min-height:146px;color:#fff;
+background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0))}
+.hero h1{margin:0;max-width:487px;font-size:34px;line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.hero a{font-size:24px;font-weight:500;letter-spacing:-.05em;color:#fff;text-decoration:underline;white-space:nowrap}
+/* Nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center;column-gap:0;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top,0px));color:#fff}
+.nav a{color:#fff;text-decoration:none}
+.nav .brand{font-size:20px;line-height:20px;font-weight:500;letter-spacing:-.06em;white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.nav ul a{font-size:16px;line-height:19px;font-weight:600}
+.nav .tagline{font-size:16px;line-height:19px;font-weight:500;opacity:.8;margin:0;white-space:nowrap}
+.nav .contact{justify-self:end;font-size:16px;line-height:19px;font-weight:600}
+.nav a:hover{text-decoration:underline}
+.nav a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* About */
+.about{display:flex;gap:63px;padding:20px;align-items:stretch}
+.about-text{flex:1;min-width:0;min-height:438px;display:flex;flex-direction:column;justify-content:space-between}
+.tag{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0}
+.tag::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--fg);flex:none}
+.about-text p.lead{margin:0;max-width:599px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.0375em}
+.about-img{flex:none;width:362px;height:438px;background:linear-gradient(180deg,#f4f3f0 0%,#d9d6d0 40%,#a9805a 72%,#e9e6e1 100%)}
+/* Stats */
+.stats{padding:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;border-top:1px solid var(--line)}
+.stats-grid .tag{grid-column:span 2;padding-top:20px;align-self:start}
+.stat-list{grid-column:span 3}
+.stat{padding:48px 32px;display:flex;flex-direction:column;gap:16px}
+.stat:first-child{padding-top:20px}
+.stat + .stat{border-top:1px solid var(--line)}
+.stat span{font-size:20px;line-height:34px;opacity:.6;font-weight:500;letter-spacing:-.05em}
+.stat strong{font-size:55px;line-height:58px;font-weight:600;letter-spacing:-.019em}
+/* CTA */
+.cta{position:relative;height:600px;display:flex;justify-content:flex-end;align-items:flex-end;padding:20px;overflow:hidden;
+background:linear-gradient(180deg,#5c88b8 0%,#9fc0dc 32%,#6b7a6c 52%,#3a4a3f 56%,#2a3a31 100%)}
+.cta-card{width:min(791px,100%);background:var(--card);color:var(--card-fg);padding:32px 32px 96px}
+.cta-card p{margin:0;font-size:44px;line-height:52.8px;font-weight:500;letter-spacing:-.038em}
+.cta-card a{color:inherit;text-decoration:underline}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media (max-width:900px){
+.nav{grid-template-columns:auto 1fr auto;column-gap:24px}
+.nav .tagline{display:none}
+.nav ul{justify-self:end}
+.about{flex-direction:column;gap:32px}
+.about-img{width:100%;height:auto;aspect-ratio:362/438;order:-1}
+.about-text{min-height:0;gap:48px}
+.stats-grid .tag,.stat-list{grid-column:1/-1}
+.stats-grid{gap:0}
+.cta-card p{font-size:32px;line-height:1.2}
+.cta-card{padding-bottom:48px}
+}
+@media (max-width:560px){
+.nav{grid-template-columns:1fr auto;row-gap:12px;padding-left:16px;padding-right:16px}
+.nav ul{grid-column:1/-1;grid-row:2;justify-self:start}
+.hero-bar{flex-direction:column;align-items:flex-start;padding:24px}
+.hero h1{font-size:28px}
+.hero a{font-size:20px}
+.about-text p.lead{font-size:24px;line-height:32px}
+.stat{padding:32px 0}
+.stat strong{font-size:44px}
+.cta{height:auto;min-height:480px;padding:12px}
+}
+</style>
+</head>
+<body>
+<!-- Photos: set background-image or add <img> inside .hero, .about-img and .cta once you have the three files from Figma. -->
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#">Studio Maren &reg;</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#insights">Insights</a></li>
+    </ul>
+    <p class="tagline">(Architecture &amp; Interior)</p>
+    <a class="contact" href="#contact">Contact</a>
+  </nav>
+  <div class="hero-bar">
+    <h1>Designing beautiful homes that work as well as they look.</h1>
+    <a href="#work">Explore our work</a>
+  </div>
+</header>
+<main class="wrap" id="work">
+  <section class="about" id="studio" aria-labelledby="about-tag">
+    <div class="about-text">
+      <p class="tag" id="about-tag">A little about us</p>
+      <p class="lead">We are an architecture and interior design studio that cares about proportion, light and the details most people never notice. From first sketch to final fixture, our work is calm, considered and built to be lived in.</p>
+    </div>
+    <div class="about-img" role="img" aria-label="Bright hallway with wood joinery and a long kitchen island"></div>
+  </section>
+  <section class="stats" aria-labelledby="stats-tag">
+    <div class="stats-grid">
+      <p class="tag" id="stats-tag">Numbers that speak for themselves.</p>
+      <div class="stat-list">
+        <div class="stat"><span>Clients Served</span><strong>650 +</strong></div>
+        <div class="stat"><span>Clients Served</span><strong>50 +</strong></div>
+        <div class="stat"><span>Clients Served</span><strong>15 +</strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+<section class="cta" id="contact">
+  <div class="cta-card">
+    <p>If you're looking to build an exceptional space, <a href="#contact">let's talk.</a></p>
+  </div>
+</section>
+</body>
+</html>
